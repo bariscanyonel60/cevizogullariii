@@ -3,7 +3,13 @@
 import { CdnImage } from "@/components/atoms/CdnImage";
 import Link from "next/link";
 import { useRef, type MouseEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Building2, Store, Trees, type LucideIcon } from "lucide-react";
+
+const AREA_ICONS: Record<string, LucideIcon> = {
+  "/yapi-malzemeleri": Store,
+  "/orman-urunleri": Trees,
+  "/yapi-insaat": Building2,
+};
 import { Reveal } from "@/components/molecules/Reveal";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { Button } from "@/components/atoms/Button";
@@ -17,6 +23,7 @@ function TiltCard({
   index: number;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
+  const AreaIcon = AREA_ICONS[area.href] ?? Store;
 
   function setTilt(rotateX: number, rotateY: number) {
     ref.current?.style.setProperty(
@@ -59,11 +66,17 @@ function TiltCard({
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/35 to-ink-950/10" />
+        <span className="absolute left-6 top-6 grid size-12 place-items-center rounded-2xl border border-white/20 bg-white/10 text-gold-300 backdrop-blur-md md:left-8 md:top-8">
+          <AreaIcon className="size-5" aria-hidden />
+        </span>
+        <span className="absolute right-6 top-6 font-display text-5xl font-semibold text-white/25 md:right-8 md:top-7">
+          0{index + 1}
+        </span>
         <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
             İş Alanı
           </p>
-          <p className="mt-2 font-display text-2xl font-bold text-white md:text-3xl">
+          <p className="mt-2 font-display text-2xl font-semibold text-white md:text-3xl">
             {area.title}
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">

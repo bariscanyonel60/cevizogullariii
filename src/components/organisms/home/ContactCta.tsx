@@ -12,7 +12,7 @@ export function ContactCta() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
               İletişim
             </p>
-            <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl text-balance">
+            <h2 className="mt-4 font-display text-3xl font-semibold md:text-4xl text-balance">
               Listeyi atın, stok ve fiyatı söyleyelim
             </h2>
             <p className="mt-4 text-white/70">

@@ -92,7 +92,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           alt={`${project.title} — ${project.location}`}
         />
         <div className="max-w-3xl">
-          <h2 className="font-display text-2xl font-bold">Proje Özeti</h2>
+          <h2 className="font-display text-2xl font-semibold">Proje Özeti</h2>
           <p className="mt-4 leading-relaxed text-ink-500">{project.description}</p>
           {(project.instagramUrl || SITE.social.instagram) && (
             <Button asChild className="mt-6" variant="secondary">
@@ -108,7 +108,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
         {project.beforeImage && project.afterImage && (
           <div>
-            <h2 className="mb-6 font-display text-2xl font-bold">
+            <h2 className="mb-6 font-display text-2xl font-semibold">
               Öncesi / Sonrası
             </h2>
             <BeforeAfter
@@ -139,7 +139,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         {otherProjects.length > 0 && (
           <div>
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-2xl font-bold">Diğer projeler</h2>
+              <h2 className="font-display text-2xl font-semibold">Diğer projeler</h2>
               <Link
                 href="/projelerimiz"
                 className="text-sm font-semibold text-forest-800 hover:underline"

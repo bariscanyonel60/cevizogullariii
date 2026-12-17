@@ -18,10 +18,10 @@ export const metadata: Metadata = buildMetadata({
 export default function NotFound() {
   return (
     <section className="container-wide flex min-h-[70vh] flex-col items-center justify-center pb-20 pt-36 text-center md:pt-40">
-      <p className="font-display text-7xl font-bold text-forest-800/15 md:text-9xl" aria-hidden>
+      <p className="font-display text-7xl font-semibold text-forest-800/15 md:text-9xl" aria-hidden>
         404
       </p>
-      <h1 className="-mt-4 font-display text-3xl font-bold text-ink-900 md:-mt-8 md:text-5xl">
+      <h1 className="-mt-4 font-display text-3xl font-semibold text-ink-900 md:-mt-8 md:text-5xl">
         Aradığınız sayfa bulunamadı
       </h1>
       <p className="mt-4 max-w-xl text-ink-500">

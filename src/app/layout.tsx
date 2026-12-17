@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { SiteShell } from "@/components/organisms/layout/SiteShell";
 import { SITE } from "@/lib/constants";
@@ -13,17 +13,18 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-/** aevumtroia.com ile aynı çift: Cinzel (başlık) + Montserrat (gövde) */
-const montserrat = Montserrat({
+/** Başlık: Fraunces (sıcak, doğal serif) · Gövde: Manrope (okunaklı grotesk) */
+const bodyFont = Manrope({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-montserrat",
+  variable: "--font-body-face",
   display: "swap",
 });
 
-const cinzel = Cinzel({
+const headingFont = Fraunces({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-cinzel",
+  variable: "--font-heading-face",
   display: "swap",
+  axes: ["opsz", "SOFT"],
 });
 
 export const metadata: Metadata = {
@@ -57,14 +58,21 @@ export default async function RootLayout({
   return (
     <html
       lang="tr"
+      suppressHydrationWarning
       className={cn(
         "h-full",
-        montserrat.variable,
-        cinzel.variable,
+        bodyFont.variable,
+        headingFont.variable,
         jetbrainsMono.variable,
       )}
     >
       <head>
+        {/* Açılış animasyonu aynı oturumda ikinci kez oynamasın (boyamadan önce). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("cvz-intro-seen"))document.documentElement.dataset.intro="seen"}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>

@@ -1,0 +1,346 @@
+/* Hizmetler carousel'i: koyu orman zemini, sağa taşan kart şeridi. */
+
+.svc {
+  --bleed: max(1rem, calc((100vw - 84rem) / 2));
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--forest-950);
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
+  color: white;
+}
+
+.svc-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, color-mix(in oklab, var(--forest-600) 35%, transparent), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 100%, color-mix(in oklab, var(--gold-500) 14%, transparent), transparent 60%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 8rem);
+}
+
+.svc-layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .svc-layout {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+  }
+}
+
+.svc-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.svc-counter-now {
+  font-family: var(--font-heading-face), Georgia, serif;
+  font-size: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--gold-300);
+}
+
+.svc-counter-sep {
+  width: 3rem;
+  height: 1px;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.svc-arrow {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  color: white;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    transform 0.3s var(--ease-out);
+}
+
+.svc-arrow:hover {
+  border-color: var(--gold-400);
+  background: color-mix(in oklab, var(--gold-400) 18%, transparent);
+  transform: scale(1.06);
+}
+
+/* ——— Şerit ——— */
+.svc-viewport {
+  overflow: hidden;
+  margin-right: calc(-1 * var(--bleed));
+  cursor: grab;
+}
+
+.svc-viewport:active {
+  cursor: grabbing;
+}
+
+.svc-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.svc-slide {
+  flex: 0 0 84%;
+  min-width: 0;
+  padding-right: 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .svc-slide {
+    flex-basis: 58%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .svc-slide {
+    flex-basis: 52%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .svc-slide {
+    flex-basis: 42%;
+  }
+}
+
+.svc-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  max-height: 36rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--forest-900);
+  transform: scale(0.93);
+  opacity: 0.55;
+  transition:
+    transform 0.7s var(--ease-out),
+    opacity 0.7s var(--ease-out),
+    box-shadow 0.7s;
+}
+
+.svc-slide.is-selected .svc-card {
+  transform: none;
+  opacity: 1;
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+}
+
+.svc-card:hover {
+  opacity: 1;
+}
+
+.svc-media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.04);
+  transition: transform 1.2s var(--ease-out);
+  will-change: transform;
+}
+
+.svc-slide.is-selected .svc-media {
+  animation: svc-zoom calc(var(--svc-interval) + 1s) linear both;
+}
+
+.svc-card:hover .svc-media {
+  transform: scale(1.1);
+}
+
+.svc-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(8 12 9 / 0.35) 0%,
+    transparent 28%,
+    rgb(8 12 9 / 0.35) 52%,
+    rgb(8 12 9 / 0.92) 100%
+  );
+}
+
+.svc-top {
+  position: absolute;
+  inset-inline: 1.5rem;
+  top: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.svc-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-300);
+}
+
+.svc-num {
+  font-family: var(--font-heading-face), Georgia, serif;
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
+}
+
+.svc-body {
+  position: absolute;
+  inset-inline: 1.5rem;
+  bottom: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .svc-top,
+  .svc-body {
+    inset-inline: 2rem;
+  }
+}
+
+.svc-desc {
+  margin-top: 0.75rem;
+  max-width: 28rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* Seçili olmayan kartta yalnızca başlık; açıklama seçilince yükselir */
+.svc-desc,
+.svc-tags,
+.svc-cta {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+
+.svc-slide.is-selected .svc-desc,
+.svc-slide.is-selected .svc-tags,
+.svc-slide.is-selected .svc-cta {
+  opacity: 1;
+  transform: none;
+}
+
+.svc-slide.is-selected .svc-desc {
+  transition-delay: 0.15s;
+}
+
+.svc-slide.is-selected .svc-tags {
+  transition-delay: 0.25s;
+}
+
+.svc-slide.is-selected .svc-cta {
+  transition-delay: 0.35s;
+}
+
+.svc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.svc-tags li {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.svc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-300);
+}
+
+.svc-cta svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.svc-card:hover .svc-cta svg {
+  transform: translate(2px, -2px);
+}
+
+.svc-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.svc-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-400), var(--gold-300));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: svc-progress var(--svc-interval) linear both;
+}
+
+.svc[data-paused] .svc-bar i,
+.svc[data-paused] .svc-slide.is-selected .svc-media {
+  animation-play-state: paused;
+}
+
+.svc :focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 3px;
+}
+
+@keyframes svc-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes svc-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card,
+  .svc-slide .svc-media {
+    transform: none;
+    animation: none;
+  }
+
+  .svc-card {
+    opacity: 1;
+  }
+}

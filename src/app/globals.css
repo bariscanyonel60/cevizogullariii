@@ -2,6 +2,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Kategori tonu: kart, rozet ve filtrelerde --tone değişkeniyle (bkz. lib/category-visuals) */
+@utility tone-chip {
+  background-color: color-mix(in oklab, var(--tone) 12%, white);
+  color: var(--tone);
+}
+
+@utility tone-solid {
+  background-color: var(--tone);
+  color: white;
+}
+
 :root {
   /* Brand: Primary Green #295B2D family */
   --forest-950: #0c1f10;
@@ -137,10 +148,10 @@
   --color-ink-500: var(--ink-500);
   --color-ink-400: var(--ink-400);
 
-  --font-sans: var(--font-montserrat);
-  --font-display: var(--font-cinzel);
-  --font-serif: var(--font-cinzel);
-  --font-heading: var(--font-cinzel);
+  --font-sans: var(--font-body-face);
+  --font-display: var(--font-heading-face);
+  --font-serif: var(--font-heading-face);
+  --font-heading: var(--font-heading-face);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -204,7 +215,7 @@
       ),
       linear-gradient(180deg, var(--ivory-50), var(--mist-100));
     color: var(--foreground);
-    font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
     font-size: var(--text-body);
     text-rendering: optimizeLegibility;
     @apply bg-background text-foreground;
@@ -214,8 +225,10 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-cinzel), ui-serif, Georgia, serif;
-    letter-spacing: 0.02em;
+    font-family: var(--font-heading-face), ui-serif, Georgia, serif;
+    font-variation-settings: "SOFT" 40;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
     color: var(--ink-900);
   }
 
@@ -301,6 +314,41 @@
       0 20px 48px color-mix(in oklab, var(--forest-900) 14%, transparent);
   }
 
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .bg-grain {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--earth-400) 18%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
   .container-premium {
     width: min(100% - 2rem, 72rem);
     margin-inline: auto;
@@ -322,6 +370,14 @@
 
   .animate-marquee {
     animation: marquee 36s linear infinite;
+  }
+
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
   }
 
   .animate-marquee:hover {

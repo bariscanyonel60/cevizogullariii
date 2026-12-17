@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Images } from "lucide-react";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { GallerySection } from "@/components/organisms/shared/GallerySection";
 import { SiteVideoSection } from "@/components/organisms/shared/SiteVideoSection";
@@ -51,6 +52,8 @@ export default async function GaleriPage() {
       />
 
       <PageHero
+        eyebrow="Saha ve mağaza"
+        icon={Images}
         title="Galeri"
         description="Sahadan ve mağazadan kareler — Tokat / Turhal’daki uygulamalarımız."
         crumbs={[{ label: "Ana Sayfa", href: "/" }, { label: "Galeri" }]}

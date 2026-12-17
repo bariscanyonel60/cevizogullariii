@@ -1,0 +1,160 @@
+/* Açılış: amblem → yazı → altın çizgi → parlama → perde yukarı (~2.1 sn). */
+
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 55% at 50% 45%, rgb(199 163 74 / 0.12), transparent 70%),
+    #14110e;
+  animation: intro-lift 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.55s forwards;
+  cursor: pointer;
+}
+
+/* Hiç oynatılmadıysa gizleme betiği; aynı oturumda ikinci girişte görünmez. */
+html[data-intro="seen"] .site-intro {
+  display: none;
+}
+
+.site-intro__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  opacity: 0;
+  animation: intro-fade 0.8s ease-out 0.05s forwards;
+}
+
+.site-intro__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  animation: intro-stage-out 0.45s ease-in 1.5s forwards;
+}
+
+.site-intro__lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.1rem);
+}
+
+.site-intro__mark {
+  display: block;
+  width: clamp(3.6rem, 11vw, 5.6rem);
+  opacity: 0;
+  transform: scale(0.82) rotate(-8deg);
+  animation: intro-mark 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.site-intro__word {
+  position: relative;
+  display: block;
+  width: clamp(11rem, 34vw, 17rem);
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  animation: intro-wipe 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+}
+
+.site-intro__mark img,
+.site-intro__word img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-intro__shine {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 35%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgb(255 244 214 / 0.55),
+    transparent
+  );
+  mix-blend-mode: overlay;
+  transform: translateX(-120%) skewX(-18deg);
+  animation: intro-shine 0.7s ease-in-out 1s forwards;
+}
+
+.site-intro__rule {
+  display: block;
+  width: min(18rem, 60vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+  transform: scaleX(0);
+  animation: intro-rule 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.site-intro__tagline {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgb(226 201 138 / 0.85);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: intro-rise 0.5s ease-out 0.95s forwards;
+}
+
+@keyframes intro-fade {
+  to { opacity: 1; }
+}
+@keyframes intro-mark {
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes intro-wipe {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes intro-shine {
+  to { transform: translateX(380%) skewX(-18deg); }
+}
+@keyframes intro-rule {
+  to { transform: scaleX(1); }
+}
+@keyframes intro-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-stage-out {
+  to { opacity: 0; transform: translateY(-14px) scale(0.98); }
+}
+@keyframes intro-lift {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-intro,
+  .site-intro * {
+    animation: none !important;
+  }
+  .site-intro__mark,
+  .site-intro__tagline,
+  .site-intro__grid {
+    opacity: 1;
+    transform: none;
+  }
+  .site-intro__word {
+    clip-path: none;
+  }
+  .site-intro__rule {
+    transform: none;
+  }
+  .site-intro__shine {
+    display: none;
+  }
+  .site-intro {
+    animation: intro-reduce-out 0.3s ease 0.4s forwards !important;
+  }
+  @keyframes intro-reduce-out {
+    to { opacity: 0; visibility: hidden; }
+  }
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { brandHref, brandPages } from "@/lib/catalog";
@@ -39,6 +39,8 @@ export default async function BrandsPage() {
         ]}
       />
       <PageHero
+        eyebrow="Çalıştığımız firmalar"
+        icon={BadgeCheck}
         title="Markalar"
         description="Mağazamızda bulunan markalar ve bu markalara ait ürünler."
         crumbs={[{ label: "Ana Sayfa", href: "/" }, { label: "Markalar" }]}
@@ -52,7 +54,7 @@ export default async function BrandsPage() {
                   href={brandHref(page.slug)}
                   className="group flex h-full items-start gap-4 rounded-3xl border border-earth-400/10 bg-white p-6 shadow-sm transition hover:border-forest-700/20 hover:shadow-premium"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-forest-800 font-display text-sm font-bold text-gold-300">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-forest-800 font-display text-sm font-semibold text-gold-300">
                     {page.name.slice(0, 2).toLocaleUpperCase("tr-TR")}
                   </span>
                   <span className="min-w-0 flex-1">

@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { CdnImage } from "@/components/atoms/CdnImage";
 import Link from "next/link";
-import {
-  Flame,
-  Layers,
-  PaintBucket,
-  Home,
-  ShieldCheck,
-  Warehouse,
-} from "lucide-react";
+import { Flame, Layers, PaintBucket, Home, ShieldCheck, Warehouse, MapPin } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import { Reveal } from "@/components/molecules/Reveal";
 import { PageHero } from "@/components/organisms/shared/PageHero";
@@ -139,6 +132,8 @@ export default async function TokatPage() {
       />
 
       <PageHero
+        eyebrow="Tokat ve ilçeleri"
+        icon={MapPin}
         title="Tokat Yapı Malzemeleri"
         description="Turhal Yapı Market · Tokat mantolama, dış cephe boyası, ısı yalıtımı ve inşaat malzemeleri. Aradığınız ürün, doğru yönlendirme."
         crumbs={[
@@ -165,7 +160,7 @@ export default async function TokatPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
               Turhal Yapı Market
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-ink-900 md:text-4xl text-balance">
+            <h2 className="mt-3 font-display text-3xl font-semibold text-ink-900 md:text-4xl text-balance">
               Tokat’ta yapı malzemesi arayanlar için net adres
             </h2>
             <p className="mt-5 leading-relaxed text-ink-500">
@@ -199,7 +194,7 @@ export default async function TokatPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
               Ne arıyorsunuz?
             </p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold md:text-4xl text-balance">
+            <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold md:text-4xl text-balance">
               Tokat’ta en çok aranan yapı çözümleri
             </h2>
             <p className="mt-4 max-w-2xl text-white/70">
@@ -241,7 +236,7 @@ export default async function TokatPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
             İlçe bazlı hizmet
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold text-ink-900 md:text-4xl text-balance">
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold text-ink-900 md:text-4xl text-balance">
             Turhal, Tokat, Erbaa, Niksar, Zile…
           </h2>
           <p className="mt-4 max-w-2xl text-ink-500">
@@ -272,7 +267,7 @@ export default async function TokatPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
                 Neden burada alınır?
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-ink-900 md:text-4xl text-balance">
+              <h2 className="mt-3 font-display text-3xl font-semibold text-ink-900 md:text-4xl text-balance">
                 Tokat yapı marketinde stok + yönlendirme
               </h2>
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink-500 md:text-base">
@@ -306,7 +301,7 @@ export default async function TokatPage() {
 
             <div className="space-y-3">
               <Reveal>
-                <h2 className="font-display text-2xl font-bold text-ink-900 md:text-3xl">
+                <h2 className="font-display text-2xl font-semibold text-ink-900 md:text-3xl">
                   Sık sorulanlar
                 </h2>
                 <p className="mt-2 text-sm text-ink-500">
@@ -338,7 +333,7 @@ export default async function TokatPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
                 Hemen teklif alın
               </p>
-              <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl text-balance">
+              <h2 className="mt-4 font-display text-3xl font-semibold md:text-4xl text-balance">
                 Tokat mantolama, boya veya yalıtım listesi hazır mı?
               </h2>
               <p className="mt-4 text-white/70">

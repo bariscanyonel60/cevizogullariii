@@ -181,6 +181,37 @@ const CATALOG_IMAGE_OVERRIDE = new Set([
   "/products/saten-perdah-alcisi.jpg",
 ]);
 
+/**
+ * Ürüne uymayan eski hazır fotoğraflar. Veritabanındaki kayıt hâlâ bunlardan
+ * birini gösteriyorsa katalogdaki yeni fotoğraf kullanılır; panelden yüklenmiş
+ * özel bir görsel varsa ona dokunulmaz.
+ */
+const REPLACED_STOCK_IMAGES = new Set([
+  "/products/nalbur-civi.jpg",
+  "/products/nalbur-civata.jpg",
+  "/products/nalbur-vida.jpg",
+  "/products/membran-cati.jpg",
+  "/products/formwork.jpg",
+  "/products/kereste-yigin.jpg",
+  "/products/dis-cephe-ev.jpg",
+  "/products/mantolama-saha.jpg",
+  "/products/xps-board.jpg",
+  "/products/siva-macun.jpg",
+  "/products/dekoratif-cephe.jpg",
+  "/products/cimento-torbalar.jpg",
+  "/products/cephe-boyali.jpg",
+  "/products/ic-boya-uygulama.jpg",
+  "/products/boya-rulo.jpg",
+  "/products/tugla-duvar.jpg",
+  "/products/izocam-yun.jpg",
+  "/products/osb-panel.jpg",
+  "/products/kiremit-kirmizi.jpg",
+]);
+
+function hasStaleStockImage(current: string, catalogImage: string): boolean {
+  return current !== catalogImage && REPLACED_STOCK_IMAGES.has(current);
+}
+
 function withCatalogProducts(cmsProducts: Product[]): Product[] {
   const bySlug = new Map(cmsProducts.map((item) => [item.slug, item]));
   for (const product of catalogProducts) {
@@ -198,6 +229,8 @@ function withCatalogProducts(cmsProducts: Product[]): Product[] {
         description: product.description,
         specs: product.specs,
       });
+    } else if (hasStaleStockImage(existing.image, product.image)) {
+      bySlug.set(product.slug, { ...existing, image: product.image });
     }
   }
   const merged = [...bySlug.values()];
@@ -225,6 +258,9 @@ function withCatalogShowcase(
         image: catalog.image,
         description: catalog.description,
       };
+    }
+    if (catalog && hasStaleStockImage(item.image, catalog.image)) {
+      return { ...item, image: catalog.image };
     }
     return item;
   });

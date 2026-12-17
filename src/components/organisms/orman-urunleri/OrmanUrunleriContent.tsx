@@ -1,6 +1,6 @@
 import { CdnImage } from "@/components/atoms/CdnImage";
 import Link from "next/link";
-import { CheckCircle2, Truck } from "lucide-react";
+import { CheckCircle2, Truck, Trees } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import { ProductCard } from "@/components/molecules/ProductCard";
 import { Reveal } from "@/components/molecules/Reveal";
@@ -63,6 +63,8 @@ export function OrmanUrunleriContent({
   return (
     <>
       <PageHero
+        eyebrow="Orman ürünleri"
+        icon={Trees}
         title={page.title}
         description={page.description}
         crumbs={[
@@ -108,7 +110,7 @@ export function OrmanUrunleriContent({
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
               {page.eyebrow}
             </p>
-            <h2 className="mt-3 font-display font-bold text-ink-900 text-balance">
+            <h2 className="mt-3 font-display font-semibold text-ink-900 text-balance">
               {page.title}
             </h2>
             {page.body.map((paragraph) => (
@@ -152,7 +154,7 @@ export function OrmanUrunleriContent({
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
               Ahşap Galeri
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold">
+            <h2 className="mt-3 font-display text-3xl font-semibold">
               Orman ürünleri & levha stokundan kareler
             </h2>
           </Reveal>
@@ -180,7 +182,7 @@ export function OrmanUrunleriContent({
       <section className="container-wide section-padding">
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
-            <h2 className="font-display text-2xl font-bold text-ink-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               Uygulama alanları
             </h2>
             <ul className="mt-6 space-y-3">
@@ -196,7 +198,7 @@ export function OrmanUrunleriContent({
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="font-display text-2xl font-bold text-ink-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               Avantajlar
             </h2>
             <ul className="mt-6 space-y-3">
@@ -215,7 +217,7 @@ export function OrmanUrunleriContent({
 
         <div className="mt-16">
           <Reveal>
-            <h2 className="font-display text-2xl font-bold text-ink-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               Teslimat süreci
             </h2>
           </Reveal>
@@ -223,7 +225,7 @@ export function OrmanUrunleriContent({
             {deliverySteps.map((item, index) => (
               <Reveal key={item.step} delay={index * 0.06}>
                 <div className="h-full rounded-3xl border border-earth-400/10 bg-white p-5 shadow-premium">
-                  <p className="font-display text-sm font-bold tracking-[0.2em] text-gold-600">
+                  <p className="font-display text-sm font-semibold tracking-[0.2em] text-gold-600">
                     {item.step}
                   </p>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink-900">
@@ -239,7 +241,7 @@ export function OrmanUrunleriContent({
         {showcase.length > 0 && (
           <div className="mt-16">
             <Reveal>
-              <h2 className="font-display text-2xl font-bold text-ink-900 md:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-ink-900 md:text-3xl">
                 İlgili ürünler
               </h2>
               <p className="mt-2 text-sm text-ink-500">
@@ -261,7 +263,7 @@ export function OrmanUrunleriContent({
         <Reveal>
           <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-forest-800 px-6 py-10 text-white md:flex-row md:items-center md:px-10">
             <div>
-              <h2 className="font-display text-2xl font-bold">
+              <h2 className="font-display text-2xl font-semibold">
                 Orman ürünleri teklifi alın
               </h2>
               <p className="mt-2 max-w-xl text-sm text-white/70">

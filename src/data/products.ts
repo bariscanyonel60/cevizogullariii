@@ -80,7 +80,7 @@ export const products: Product[] = [
     category: "boya",
     brand: "Filli Boya",
     unit: "15 L",
-    image: "/products/cephe-boyali.jpg",
+    image: "/products/katalog/filli-dis.jpg",
     useCases: ["dis-cephe"],
     specs: [
       { label: "Marka", value: "Filli Boya" },
@@ -97,7 +97,7 @@ export const products: Product[] = [
     category: "boya",
     brand: "Marshall",
     unit: "15 L",
-    image: "/products/dis-cephe-ev.jpg",
+    image: "/products/katalog/dis-cephe-boya.jpg",
     useCases: ["dis-cephe"],
     specs: [
       { label: "Marka", value: "Marshall" },
@@ -113,7 +113,7 @@ export const products: Product[] = [
     category: "boya",
     brand: "Permolit",
     unit: "15 L / 2.5 L",
-    image: "/products/cephe-boyali.jpg",
+    image: "/products/katalog/permolit-dis.jpg",
     featured: true,
     useCases: ["dis-cephe"],
     specs: [
@@ -132,7 +132,7 @@ export const products: Product[] = [
     category: "boya",
     brand: "Permolit",
     unit: "15 L / 2.5 L",
-    image: "/products/ic-boya-uygulama.jpg",
+    image: "/products/katalog/permolit-ic.jpg",
     useCases: ["ic-mekan"],
     specs: [
       { label: "Marka", value: "Permolit" },
@@ -149,7 +149,7 @@ export const products: Product[] = [
     category: "boya",
     brand: "Permolit",
     unit: "15 L / 10 L",
-    image: "/products/boya-rulo.jpg",
+    image: "/products/katalog/astar.jpg",
     useCases: ["dis-cephe", "ic-mekan"],
     specs: [
       { label: "Marka", value: "Permolit" },
@@ -186,7 +186,7 @@ export const products: Product[] = [
     category: "izolasyon",
     brand: "Yalıtım",
     unit: "paket",
-    image: "/products/xps-board.jpg",
+    image: "/products/katalog/xps.jpg",
     useCases: ["dis-cephe", "cati"],
     specs: [
       { label: "Tür", value: "XPS" },
@@ -202,7 +202,7 @@ export const products: Product[] = [
     category: "izolasyon",
     brand: "İzocam",
     unit: "paket",
-    image: "/products/izocam-yun.jpg",
+    image: "/products/katalog/izocam.jpg",
     featured: true,
     useCases: ["dis-cephe", "cati", "ic-mekan"],
     specs: [
@@ -219,7 +219,7 @@ export const products: Product[] = [
     category: "izolasyon",
     brand: "Weber",
     unit: "25 kg torba",
-    image: "/products/cimento-torbalar.jpg",
+    image: "/products/katalog/yapistirici.jpg",
     useCases: ["dis-cephe"],
     specs: [
       { label: "Marka", value: "Weber" },
@@ -235,7 +235,7 @@ export const products: Product[] = [
     category: "izolasyon",
     brand: "Sistem",
     unit: "rulo / kutu",
-    image: "/products/mantolama-saha.jpg",
+    image: "/products/katalog/file-dubel.jpg",
     useCases: ["dis-cephe"],
     specs: [
       { label: "Ürün", value: "File + dübel + profil" },
@@ -253,7 +253,7 @@ export const products: Product[] = [
     category: "siva",
     brand: "Knauf / Weber",
     unit: "25 kg",
-    image: "/products/siva-macun.jpg",
+    image: "/products/katalog/dis-siva.jpg",
     featured: true,
     useCases: ["dis-cephe"],
     specs: [
@@ -270,7 +270,7 @@ export const products: Product[] = [
     category: "cephe",
     brand: "Filli Boya / Permolit",
     unit: "kg / kova",
-    image: "/products/dekoratif-cephe.jpg",
+    image: "/products/katalog/dekoratif.jpg",
     useCases: ["dis-cephe"],
     specs: [
       { label: "Görünüm", value: "Dokulu / grenli" },
@@ -288,7 +288,7 @@ export const products: Product[] = [
     category: "cati",
     brand: "Yalıtım",
     unit: "rulo",
-    image: "/products/membran-cati.jpg",
+    image: "/products/katalog/membran.jpg",
     featured: true,
     useCases: ["cati", "dis-cephe"],
     specs: [
@@ -305,7 +305,7 @@ export const products: Product[] = [
     category: "cati",
     brand: "İnşaat",
     unit: "adet",
-    image: "/products/kiremit-kirmizi.jpg",
+    image: "/products/katalog/kiremit.jpg",
     useCases: ["cati"],
     specs: [
       { label: "Kullanım", value: "Çatı örtüsü" },
@@ -339,7 +339,7 @@ export const products: Product[] = [
     category: "orman",
     brand: "Orman Ürünleri",
     unit: "adet",
-    image: "/products/osb-panel.jpg",
+    image: "/products/katalog/osb.jpg",
     useCases: ["cati", "genel"],
     specs: [
       { label: "Kullanım", value: "Çatı / duvar" },
@@ -355,7 +355,7 @@ export const products: Product[] = [
     category: "orman",
     brand: "Orman Ürünleri",
     unit: "adet",
-    image: "/products/formwork.jpg",
+    image: "/products/katalog/plywood.jpg",
     useCases: ["genel"],
     specs: [
       { label: "Tür", value: "Plywood / Odek" },
@@ -370,7 +370,7 @@ export const products: Product[] = [
     category: "ahsap",
     brand: "Orman Ürünleri",
     unit: "m³ / m²",
-    image: "/products/kereste-yigin.jpg",
+    image: "/products/katalog/kereste.jpg",
     useCases: ["genel", "ic-mekan"],
     specs: [
       { label: "Tür", value: "Çam / kavak / lambri" },
@@ -404,7 +404,7 @@ export const products: Product[] = [
     category: "cimento",
     brand: "İnşaat",
     unit: "adet / palet",
-    image: "/products/tugla-duvar.jpg",
+    image: "/products/katalog/tugla.jpg",
     useCases: ["dis-cephe", "genel"],
     specs: [
       { label: "Tür", value: "Tuğla / blok" },
@@ -419,7 +419,7 @@ export const products: Product[] = [
     category: "siva",
     brand: "Knauf",
     unit: "adet / torba",
-    image: "/products/siva-macun.jpg",
+    image: "/products/katalog/alcipan.jpg",
     useCases: ["ic-mekan"],
     specs: [
       { label: "Marka", value: "Knauf" },
@@ -468,7 +468,7 @@ export const products: Product[] = [
     category: "nalbur",
     brand: "Nalbur",
     unit: "kg / kutu",
-    image: "/products/nalbur-civi.jpg",
+    image: "/products/katalog/civi.jpg",
     featured: true,
     useCases: ["genel", "dis-cephe"],
     specs: [
@@ -486,7 +486,7 @@ export const products: Product[] = [
     category: "nalbur",
     brand: "Nalbur",
     unit: "adet / kutu",
-    image: "/products/nalbur-civata.jpg",
+    image: "/products/katalog/civata.jpg",
     featured: true,
     useCases: ["genel"],
     specs: [
@@ -504,7 +504,7 @@ export const products: Product[] = [
     category: "nalbur",
     brand: "Nalbur",
     unit: "kutu / adet",
-    image: "/products/nalbur-vida.jpg",
+    image: "/products/katalog/vida.jpg",
     useCases: ["genel", "ic-mekan"],
     specs: [
       { label: "Türler", value: "Ahşap / sunta / sac / alçıpan" },
@@ -520,7 +520,7 @@ export const products: Product[] = [
     category: "nalbur",
     brand: "Nalbur",
     unit: "adet / kutu",
-    image: "/products/nalbur-civata.jpg",
+    image: "/products/katalog/somun-pul.jpg",
     useCases: ["genel"],
     specs: [
       { label: "Türler", value: "Somun + düz/yaylı pul" },
@@ -536,7 +536,7 @@ export const products: Product[] = [
     category: "nalbur",
     brand: "Nalbur",
     unit: "adet / kutu",
-    image: "/products/nalbur-vida.jpg",
+    image: "/products/katalog/dubel.jpg",
     useCases: ["dis-cephe", "genel", "ic-mekan"],
     specs: [
       { label: "Türler", value: "Plastik / çelik / mantolama" },
@@ -552,7 +552,7 @@ export const products: Product[] = [
     category: "nalbur",
     brand: "Nalbur",
     unit: "adet / takım",
-    image: "/products/nalbur-civata.jpg",
+    image: "/products/katalog/mentese-kilit.jpg",
     useCases: ["ic-mekan", "genel"],
     specs: [
       { label: "Ürün", value: "Menteşe / kilit aksesuar" },
@@ -578,25 +578,25 @@ export const CATEGORY_SHOWCASE: {
     key: "demir",
     label: "Demir",
     description: "İnşaat demiri ve bağlama teli. Kaba inşaat listesine göre.",
-    image: "/products/tugla-duvar.jpg",
+    image: "/products/katalog/tugla.jpg",
   },
   {
     key: "cephe",
     label: "Tuğla & Cephe",
     description: "Tuğla, cephe sıvası ve dış duvar kalemleri.",
-    image: "/products/dis-cephe-ev.jpg",
+    image: "/products/katalog/dis-siva.jpg",
   },
   {
     key: "cati",
     label: "Çatı Sistemleri",
     description: "Kiremit, membran, oluk. Yağmur detayı için.",
-    image: "/products/kiremit-kirmizi.jpg",
+    image: "/products/katalog/kiremit.jpg",
   },
   {
     key: "boya",
     label: "Boya",
     description: "Permolit, Filli, Marshall — iç-dış boya ve astar.",
-    image: "/products/boya-rulo.jpg",
+    image: "/products/katalog/permolit-ic.jpg",
   },
   {
     key: "izolasyon",
@@ -620,19 +620,19 @@ export const CATEGORY_SHOWCASE: {
     key: "orman",
     label: "OSB & Levha",
     description: "Çatı, kalıp ve zemin için OSB ve plywood.",
-    image: "/products/osb-panel.jpg",
+    image: "/products/katalog/osb.jpg",
   },
   {
     key: "ahsap",
     label: "Orman Ürünleri",
     description: "Çam, kavak kereste ve lambri. Kuruluk ve kesit seçimi.",
-    image: "/products/kereste-yigin.jpg",
+    image: "/products/katalog/kereste.jpg",
   },
   {
     key: "nalbur",
     label: "Nalbur",
     description: "Çivi, civata, vida, dübel ve bağlantı elemanları.",
-    image: "/products/nalbur-civi.jpg",
+    image: "/products/katalog/civi.jpg",
   },
 ];
 

@@ -91,6 +91,9 @@ export default async function YapiInsaatPage() {
         ]}
       />
       <PageHero
+        eyebrow="CVZ Yapı İnşaat"
+        icon={Building2}
+        image="/hero-project.jpg"
         title="Yapı - İnşaat"
         description="Konut, cephe, tadilat. Malzeme ve saha aynı ekipten."
         crumbs={[
@@ -116,7 +119,7 @@ export default async function YapiInsaatPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
                 İnşaat & Uygulama
               </p>
-              <h2 className="font-display text-3xl font-bold text-ink-900 md:text-4xl">
+              <h2 className="font-display text-3xl font-semibold text-ink-900 md:text-4xl">
                 Konut ve cepheyi yerinde kuruyoruz
               </h2>
               <p className="text-ink-500 leading-relaxed">
@@ -143,7 +146,7 @@ export default async function YapiInsaatPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
               Hizmetler
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-ink-900">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink-900">
               Ne iş alıyoruz?
             </h2>
           </div>
@@ -190,7 +193,7 @@ export default async function YapiInsaatPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
                 Sahadan
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-ink-900">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-ink-900">
                 Seçilmiş uygulamalar
               </h2>
             </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, PaintBucket, Shield, Home } from "lucide-react";
+import { ArrowUpRight, FileText, PaintBucket, Home } from "lucide-react";
+import { categoryVisual, toneStyle } from "@/lib/category-visuals";
 import { CdnImage } from "@/components/atoms/CdnImage";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { ProductFilters } from "@/components/organisms/shared/ProductFilters";
@@ -78,12 +79,39 @@ export default async function ProductsPage() {
         ]}
       />
       <PageHero
+        eyebrow="Turhal Yapı Market"
         title="Yapı Malzemeleri & Ürünler"
+        description="Boya, mantolama, yalıtım, çatı, çimento ve nalbur. Kategoriyi seçin, ürünü bulun, fiyatı WhatsApp'tan sorun."
+        image="/hero/market.jpg"
+        imageAlt="Çimento torbaları, yalıtım levhaları ve boya kovalarıyla dolu yapı malzemeleri deposu"
         crumbs={[
           { label: "Ana Sayfa", href: "/" },
           { label: "Yapı Market" },
         ]}
-      />
+      >
+        <dl className="grid max-w-2xl grid-cols-3 gap-3">
+          {[
+            { value: products.length, label: "ürün" },
+            { value: new Set(products.map((p) => p.brand)).size, label: "marka" },
+            { value: new Set(products.map((p) => p.category)).size, label: "kategori" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm"
+            >
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block font-display text-3xl font-semibold text-white">
+                  {stat.value}
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-gold-300">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
       <section id="urunler" className="container-wide scroll-mt-28 py-10 md:py-14">
         <ProductFilters items={products} />
@@ -99,7 +127,7 @@ export default async function ProductsPage() {
                   <Home className="size-4" aria-hidden />
                   Evin dışı için komple çözüm
                 </p>
-                <h2 className="mt-4 font-display text-3xl font-bold md:text-4xl text-balance">
+                <h2 className="mt-4 font-display text-3xl font-semibold md:text-4xl text-balance">
                   Duvar boyasından mantolamaya — dış cephe paketiniz hazır
                 </h2>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 md:text-base">
@@ -145,10 +173,8 @@ export default async function ProductsPage() {
         <Reveal>
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                Markalar
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-ink-900">
+              <p className="eyebrow">Markalar</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-ink-900">
                 Büyük firmaların ürünlerini kullanıyoruz
               </h2>
             </div>
@@ -165,7 +191,7 @@ export default async function ProductsPage() {
                 }
                 className="flex items-start gap-3 rounded-2xl border border-earth-400/10 bg-white p-5 shadow-sm transition hover:border-forest-700/20 hover:shadow-premium"
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-forest-800 font-display text-sm font-bold text-gold-300">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-forest-800 font-display text-sm font-semibold text-gold-300">
                   {brand.name.slice(0, 2).toUpperCase()}
                 </span>
                 <span>
@@ -184,17 +210,21 @@ export default async function ProductsPage() {
 
       <section className="container-wide py-10">
         <Reveal>
-          <div className="mb-8 flex items-center gap-2">
-            <Shield className="size-5 text-forest-700" aria-hidden />
-            <h2 className="font-display text-2xl font-bold text-ink-900">
-              Kategoriler
+          <div className="mb-8">
+            <p className="eyebrow">Reyonlar</p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink-900">
+              Kategoriye göre keşfedin
             </h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {showcase.map((cat) => (
+            {showcase.map((cat) => {
+              const visual = categoryVisual(cat.key);
+              const CatIcon = visual.icon;
+              return (
               <Link
                 key={cat.key}
                 href={categoryHref(cat.key)}
+                style={toneStyle(cat.key)}
                 className="group relative overflow-hidden rounded-3xl bg-white shadow-premium transition hover:-translate-y-1 hover:shadow-premium-hover"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -205,19 +235,24 @@ export default async function ProductsPage() {
                     className="object-cover transition duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/75 via-ink-950/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <p className="font-display text-lg font-semibold text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/25 to-transparent" />
+                  <span className="tone-solid absolute left-4 top-4 grid size-11 place-items-center rounded-2xl shadow-premium">
+                    <CatIcon className="size-5" aria-hidden />
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="font-display text-xl font-semibold text-white">
                       {cat.label}
                     </p>
-                    <p className="mt-1 text-xs text-white/75">{cat.description}</p>
-                    <span className="mt-3 inline-block text-xs font-semibold uppercase tracking-wider text-gold-300">
+                    <p className="mt-1 line-clamp-2 text-xs text-white/75">{cat.description}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gold-300">
                       Ürünleri gör
+                      <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                     </span>
                   </div>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </Reveal>
       </section>
