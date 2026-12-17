@@ -28,7 +28,7 @@ export function ProcessSection({
               delay={index * 0.08}
               className="relative h-full rounded-3xl bg-white p-6 shadow-premium"
             >
-              <span className="relative z-10 grid size-12 place-items-center rounded-full bg-forest-800 font-display text-sm font-bold text-gold-300 shadow-premium">
+              <span className="relative z-10 grid size-12 place-items-center rounded-full bg-forest-800 font-display text-sm font-semibold text-gold-300 shadow-premium">
                 {item.step}
               </span>
               <p className="mt-5 font-display text-lg font-semibold text-ink-900">

@@ -20,6 +20,8 @@ import {
   webPageJsonLd,
 } from "@/lib/seo";
 import type { Product } from "@/types";
+import { CATEGORY_SHOWCASE } from "@/data/products";
+import { categoryVisual, toneStyle } from "@/lib/category-visuals";
 
 type Props = {
   landing: CategoryLanding;
@@ -35,6 +37,10 @@ export function CategoryLandingView({
   relatedCategories,
 }: Props) {
   const path = categoryHref(landing.key);
+  const visual = categoryVisual(landing.key);
+  const heroImage =
+    CATEGORY_SHOWCASE.find((item) => item.key === landing.key)?.image ??
+    products[0]?.image;
 
   return (
     <>
@@ -66,6 +72,10 @@ export function CategoryLandingView({
         ]}
       />
       <PageHero
+        eyebrow={visual.tagline}
+        icon={visual.icon}
+        image={heroImage}
+        imageAlt={`${landing.name} — Turhal / Tokat yapı malzemeleri`}
         title={landing.name}
         description={landing.intro}
         crumbs={[
@@ -81,12 +91,15 @@ export function CategoryLandingView({
         className="container-wide scroll-mt-28 py-10 md:py-14"
       >
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h2
-            id="kategori-urunler"
-            className="font-display text-2xl font-bold text-ink-900 md:text-3xl"
-          >
-            {landing.name} ürünleri
-          </h2>
+          <div>
+            <p className="eyebrow">{products.length} ürün</p>
+            <h2
+              id="kategori-urunler"
+              className="mt-2 font-display text-2xl font-semibold text-ink-900 md:text-3xl"
+            >
+              {landing.name} ürünleri
+            </h2>
+          </div>
           <Link
             href="/yapi-malzemeleri#urunler"
             className="text-sm font-semibold text-forest-800 hover:underline"
@@ -126,7 +139,7 @@ export function CategoryLandingView({
 
       <section className="container-wide grid gap-6 pb-12 md:pb-16 lg:grid-cols-2">
         <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
-          <h2 className="font-display text-xl font-bold text-ink-900">
+          <h2 className="font-display text-xl font-semibold text-ink-900">
             Kullanım alanları
           </h2>
           <ul className="mt-4 space-y-3">
@@ -143,7 +156,7 @@ export function CategoryLandingView({
         </div>
         {brands.length > 0 && (
           <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
-            <h2 className="font-display text-xl font-bold text-ink-900">
+            <h2 className="font-display text-xl font-semibold text-ink-900">
               Bu kategorideki markalar
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -174,21 +187,28 @@ export function CategoryLandingView({
           aria-label="Diğer kategoriler"
           className="container-wide pb-12 md:pb-16"
         >
-          <h2 className="mb-4 font-display text-xl font-bold text-ink-900">
+          <h2 className="mb-4 font-display text-xl font-semibold text-ink-900">
             Diğer kategoriler
           </h2>
           <ul className="flex flex-wrap gap-2">
-            {relatedCategories.map(({ key, count }) => (
+            {relatedCategories.map(({ key, count }) => {
+              const RelIcon = categoryVisual(key).icon;
+              return (
               <li key={key}>
                 <Link
                   href={categoryHref(key)}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-700 shadow-sm transition hover:text-forest-800"
+                  style={toneStyle(key)}
+                  className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink-700 shadow-sm transition hover:text-[color:var(--tone)] hover:shadow-premium"
                 >
+                  <span className="tone-chip grid size-7 place-items-center rounded-full">
+                    <RelIcon className="size-3.5" aria-hidden />
+                  </span>
                   {CATEGORY_LANDINGS[key].name}
                   <span className="text-xs text-ink-400">{count}</span>
                 </Link>
               </li>
-            ))}
+              );
+            })}
             <li>
               <Link
                 href="/orman-urunleri"

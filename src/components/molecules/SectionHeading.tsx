@@ -27,7 +27,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">
+        <p className={cn("eyebrow", align === "center" && "after:h-px after:w-7 after:bg-current after:opacity-70 after:content-['']")}>
           {eyebrow}
         </p>
       )}
@@ -38,7 +38,7 @@ export function SectionHeading({
         )}
       >
         <div className={cn(align === "center" && "max-w-2xl")}>
-          <h2 className="font-display font-bold tracking-tight text-ink-900 text-balance">
+          <h2 className="font-display font-semibold tracking-tight text-ink-900 text-balance">
             {title}
           </h2>
           {description && (

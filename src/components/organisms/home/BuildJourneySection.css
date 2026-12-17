@@ -1,0 +1,240 @@
+/* "Malzemeden anahtar teslime": görünür olunca çizgi çizilir, aşamalar sırayla yükselir. */
+
+.journey {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stage-gap: 0.22s;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
+  background: linear-gradient(180deg, var(--ivory-50), var(--mist-100));
+}
+
+/* Mimari pafta ızgarası */
+.journey-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--forest-800) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--forest-800) 7%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+}
+
+.journey-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .journey-head {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+  }
+}
+
+.journey-rail {
+  position: relative;
+  display: none;
+  height: 2px;
+  margin-inline: calc(12.5% - 0.5rem);
+  background: color-mix(in oklab, var(--forest-800) 14%, transparent);
+}
+
+.journey-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--forest-700), var(--gold-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-out) 0.2s;
+}
+
+.journey[data-in] .journey-rail-fill {
+  transform: scaleX(1);
+}
+
+.journey-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .journey-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .journey-rail {
+    display: block;
+  }
+
+  .journey-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: -1.15rem;
+  }
+}
+
+.journey-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(0.3s + var(--i) * var(--stage-gap));
+}
+
+.journey[data-in] .journey-stage {
+  opacity: 1;
+  transform: none;
+}
+
+.journey-dot {
+  position: relative;
+  z-index: 1;
+  display: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  border-radius: 999px;
+  background: white;
+  color: var(--forest-800);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--forest-800) 20%, transparent),
+    0 8px 20px -8px rgb(0 0 0 / 0.25);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+  transition-delay: calc(0.45s + var(--i) * 0.38s);
+}
+
+@media (min-width: 1280px) {
+  .journey-dot {
+    display: grid;
+  }
+}
+
+.journey[data-in] .journey-dot {
+  background: var(--forest-800);
+  color: var(--gold-300);
+}
+
+.journey-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid var(--gold-400);
+  opacity: 0;
+}
+
+.journey[data-in] .journey-dot::after {
+  animation: journey-ping 1.2s var(--ease-out) both;
+  animation-delay: calc(0.45s + var(--i) * 0.38s);
+}
+
+.journey-card {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--earth-400) 14%, transparent);
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow:
+    0 1px 2px rgb(17 24 39 / 0.04),
+    0 18px 40px -24px rgb(22 53 28 / 0.25);
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s;
+}
+
+.journey-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 4px rgb(17 24 39 / 0.05),
+    0 30px 60px -28px rgb(22 53 28 / 0.4);
+}
+
+.journey-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.journey-media img {
+  transition: transform 1s var(--ease-out);
+}
+
+.journey-card:hover .journey-media img {
+  transform: scale(1.07);
+}
+
+.journey-step {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.6rem;
+  font-family: var(--font-heading-face), Georgia, serif;
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: white;
+  text-shadow: 0 6px 24px rgb(0 0 0 / 0.45);
+}
+
+.journey-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.journey-btn {
+  display: inline-flex;
+  height: 3.25rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  background: var(--forest-800);
+  padding-inline: 1.6rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: white;
+  transition:
+    background-color 0.3s,
+    transform 0.3s var(--ease-out);
+}
+
+.journey-btn:hover {
+  background: var(--forest-700);
+  transform: translateY(-2px);
+}
+
+@keyframes journey-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-stage {
+    opacity: 1;
+    transform: none;
+  }
+
+  .journey-rail-fill {
+    transform: scaleX(1);
+  }
+}

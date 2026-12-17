@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/organisms/home/HeroSection";
-import { BusinessAreasSection } from "@/components/organisms/home/BusinessAreasSection";
+import { MaterialsMarquee } from "@/components/organisms/home/MaterialsMarquee";
+import { BuildJourneySection } from "@/components/organisms/home/BuildJourneySection";
 import { WhyUsSection } from "@/components/organisms/home/WhyUsSection";
 import { ServicesSection } from "@/components/organisms/home/ServicesSection";
 import { FeaturedProducts } from "@/components/organisms/home/FeaturedProducts";
@@ -19,7 +20,6 @@ import {
   faqJsonLd,
   HOME_SEO,
   serviceJsonLd,
-  videoObjectJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
 
@@ -67,16 +67,16 @@ export default async function HomePage() {
         data={[
           websiteJsonLd(),
           serviceJsonLd(),
-          videoObjectJsonLd(),
           faqJsonLd(homeFaqs),
         ]}
       />
 
       <HeroSection />
       <StatsSection stats={cms.stats} />
-      <BusinessAreasSection />
+      <MaterialsMarquee />
       <ServicesSection services={services} />
-      <FeaturedProducts products={featuredProducts} />
+      <BuildJourneySection />
+      <FeaturedProducts products={featuredProducts} allProducts={cms.products ?? []} />
       <FeaturedProjects projects={featuredProjects} />
       <WhyUsSection items={whyUs} />
       <BrandsMarquee brands={cms.brands} />

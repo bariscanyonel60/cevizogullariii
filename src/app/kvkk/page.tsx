@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { PageHero } from "@/components/organisms/shared/PageHero";
@@ -54,6 +55,8 @@ export default function KvkkPage() {
         ])}
       />
       <PageHero
+        eyebrow="Yasal"
+        icon={ShieldCheck}
         title="KVKK Aydınlatma Metni"
         description="6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında bilgilendirme."
         crumbs={[

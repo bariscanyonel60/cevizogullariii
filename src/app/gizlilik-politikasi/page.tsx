@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { PageHero } from "@/components/organisms/shared/PageHero";
@@ -71,6 +72,8 @@ export default function PrivacyPolicyPage() {
         ]}
       />
       <PageHero
+        eyebrow="Yasal"
+        icon={ShieldCheck}
         title="Gizlilik Politikası"
         description="Web sitemizi kullanırken bilgilerinizin nasıl korunduğunu açıklıyoruz."
         crumbs={[

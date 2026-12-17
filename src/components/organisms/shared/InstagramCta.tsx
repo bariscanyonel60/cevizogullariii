@@ -43,8 +43,8 @@ export function InstagramCta({
             <h2
               className={
                 compact
-                  ? "mt-1 font-display text-lg font-bold text-ink-900"
-                  : "mt-2 font-display text-2xl font-bold md:text-3xl"
+                  ? "mt-1 font-display text-lg font-semibold text-ink-900"
+                  : "mt-2 font-display text-2xl font-semibold md:text-3xl"
               }
             >
               {SITE.social.instagramHandle} üzerinde örnek projeler

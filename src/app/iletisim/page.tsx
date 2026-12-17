@@ -60,6 +60,8 @@ export default function ContactPage() {
         ]}
       />
       <PageHero
+        eyebrow="Turhal / Tokat"
+        icon={MapPin}
         title="İletişim"
         description="Pazar Mahallesi, Yeşilırmak Sk. No: 99. Mağazaya uğrayın veya WhatsApp’tan liste atın — Tokat ve çevre illere çıkarız."
         crumbs={[
@@ -70,7 +72,7 @@ export default function ContactPage() {
       <section className="container-wide grid gap-10 py-12 md:py-16 lg:grid-cols-2">
         <div className="space-y-6">
           <div className="rounded-3xl bg-white p-6 shadow-premium md:p-8">
-            <h2 className="font-display text-2xl font-bold">İletişim Bilgileri</h2>
+            <h2 className="font-display text-2xl font-semibold">İletişim Bilgileri</h2>
             <ul className="mt-6 space-y-5 text-ink-600">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 size-5 shrink-0 text-gold-500" />

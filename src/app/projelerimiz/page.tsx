@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Building2 } from "lucide-react";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { ProjectGrid } from "@/components/organisms/shared/ProjectGrid";
 import { InstagramCta } from "@/components/organisms/shared/InstagramCta";
@@ -46,6 +47,9 @@ export default async function ProjectsPage() {
         ]}
       />
       <PageHero
+        eyebrow="Sahadan işler"
+        icon={Building2}
+        image="/projects/modern-konut-cephe.jpg"
         title="Projelerimiz"
         description="Saha uygulamalarımızdan örnekler — Tokat / Turhal. Daha fazlası için Instagram’ı ziyaret edin."
         crumbs={[

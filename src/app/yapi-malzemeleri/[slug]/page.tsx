@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, MapPin, Navigation, Package, Phone, Store } from "lucide-react";
 import { CdnImage } from "@/components/atoms/CdnImage";
-import { PageHero } from "@/components/organisms/shared/PageHero";
 import { LazyQuoteForm } from "@/components/organisms/shared/LazyQuoteForm";
 import { CategoryLandingView } from "@/components/organisms/catalog/CategoryLandingView";
-import { Badge } from "@/components/atoms/Badge";
+import { Breadcrumbs } from "@/components/molecules/Breadcrumbs";
 import { Button } from "@/components/atoms/Button";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { ProductCard } from "@/components/molecules/ProductCard";
@@ -31,6 +30,7 @@ import {
   getProducts,
 } from "@/lib/cms-store";
 import { MAPS_DIRECTIONS_URL, SITE } from "@/lib/constants";
+import { categoryVisual, toneStyle, USE_CASE_ICONS } from "@/lib/category-visuals";
 import {
   breadcrumbJsonLd,
   buildMetadata,
@@ -142,6 +142,8 @@ async function ProductDetail({ slug }: { slug: string }) {
   const relatedPosts = relatedPostsForProduct(product, posts);
   const categoryLabel = PRODUCT_CATEGORY_LABELS[product.category];
   const categoryPath = categoryHref(product.category);
+  const visual = categoryVisual(product.category);
+  const CategoryIcon = visual.icon;
 
   const schemas = [
     productJsonLd(
@@ -159,140 +161,183 @@ async function ProductDetail({ slug }: { slug: string }) {
   return (
     <>
       <JsonLd data={schemas} />
-      <PageHero
-        title={product.title}
-        description={`${product.brand} · ${categoryLabel}`}
-        crumbs={[
-          { label: "Ana Sayfa", href: "/" },
-          { label: "Yapı Malzemeleri", href: "/yapi-malzemeleri" },
-          { label: categoryLabel, href: categoryPath },
-          { label: product.title },
-        ]}
-      />
-      <section className="container-wide grid gap-10 py-12 md:py-16 lg:grid-cols-2">
-        <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] shadow-premium">
-          <CdnImage
-            src={product.image}
-            alt={productImageAlt(product)}
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            priority
+      <section
+        style={toneStyle(product.category)}
+        className="relative overflow-hidden border-b border-earth-400/10 bg-gradient-to-b from-forest-50/70 via-ivory-50 to-transparent pt-32 pb-12 md:pt-40 md:pb-16"
+      >
+        <div className="bg-grain pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+        <div className="container-wide relative">
+          <Breadcrumbs
+            items={[
+              { label: "Ana Sayfa", href: "/" },
+              { label: "Yapı Malzemeleri", href: "/yapi-malzemeleri" },
+              { label: categoryLabel, href: categoryPath },
+              { label: product.title },
+            ]}
           />
-        </div>
-        <div>
-          <div className="flex flex-wrap gap-2">
-            {productBrands.length > 0 ? (
-              productBrands.map((brand) => (
-                <Link key={brand.slug} href={brandHref(brand.slug)}>
-                  <Badge className="transition hover:brightness-110">
-                    {brand.name}
-                  </Badge>
-                </Link>
-              ))
-            ) : (
-              <Badge>{product.brand}</Badge>
-            )}
-            <Link href={categoryPath}>
-              <Badge className="bg-mist-100 text-ink-600 transition hover:bg-forest-50 hover:text-forest-800">
-                {categoryLabel}
-              </Badge>
-            </Link>
-          </div>
-          <p className="mt-5 text-lg leading-relaxed text-ink-600">
-            {product.description}
-          </p>
-          <p className="mt-4 text-sm text-ink-500">Satış birimi: {product.unit}</p>
-          {product.useCases.length > 0 && (
-            <div className="mt-5">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">
-                Kullanım alanları
-              </h2>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {product.useCases.map((u) => (
-                  <li
-                    key={u}
-                    className="rounded-full bg-forest-50 px-3 py-1 text-xs font-semibold text-forest-800"
-                  >
-                    {USE_CASE_LABELS[u]}
-                  </li>
-                ))}
-              </ul>
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-mist-100 shadow-premium-hover">
+                <CdnImage
+                  src={product.image}
+                  alt={productImageAlt(product)}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/45 via-transparent to-transparent" />
+                <span className="tone-solid absolute left-4 top-4 inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-xs font-bold uppercase tracking-wider shadow-sm">
+                  <span className="grid size-6 place-items-center rounded-full bg-white/20">
+                    <CategoryIcon className="size-3.5" aria-hidden />
+                  </span>
+                  {categoryLabel}
+                </span>
+                <span className="absolute bottom-4 left-4 rounded-xl bg-white/95 px-3 py-1.5 text-sm font-bold text-ink-900 shadow-sm">
+                  {product.brand}
+                </span>
+              </div>
             </div>
-          )}
-          {product.specs.length > 0 && (
-            <div className="mt-6">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">
-                Teknik özellikler
-              </h2>
-              <dl className="mt-3 space-y-2">
+
+            <div className="flex flex-col">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[color:var(--tone)]">
+                {visual.tagline}
+              </p>
+              <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink-900 text-balance md:text-5xl">
+                {product.title}
+              </h1>
+              <p className="mt-5 text-lg leading-relaxed text-ink-700">
+                {product.description}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {productBrands.length > 0 ? (
+                  productBrands.map((brand) => (
+                    <Link
+                      key={brand.slug}
+                      href={brandHref(brand.slug)}
+                      className="rounded-full border border-earth-400/20 bg-white px-3 py-1 text-xs font-bold text-ink-900 transition hover:border-forest-700/40 hover:text-forest-800"
+                    >
+                      {brand.name}
+                    </Link>
+                  ))
+                ) : (
+                  <span className="rounded-full border border-earth-400/20 bg-white px-3 py-1 text-xs font-bold text-ink-900">
+                    {product.brand}
+                  </span>
+                )}
+                <Link
+                  href={categoryPath}
+                  className="tone-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition hover:brightness-95"
+                >
+                  <CategoryIcon className="size-3.5" aria-hidden />
+                  {categoryLabel}
+                </Link>
+                {product.useCases.map((u) => {
+                  const UseIcon = USE_CASE_ICONS[u];
+                  return (
+                    <span
+                      key={u}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ivory-100 px-3 py-1 text-xs font-semibold text-ink-700"
+                    >
+                      {UseIcon && <UseIcon className="size-3.5 text-forest-700" aria-hidden />}
+                      {USE_CASE_LABELS[u]}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <dl className="mt-7 overflow-hidden rounded-2xl border border-earth-400/10 bg-white shadow-sm">
+                <div className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
+                  <dt className="inline-flex items-center gap-2 text-ink-500">
+                    <Package className="size-4 text-forest-700" aria-hidden />
+                    Satış birimi
+                  </dt>
+                  <dd className="text-right font-semibold text-ink-900">{product.unit}</dd>
+                </div>
                 {product.specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between gap-4 rounded-2xl bg-white px-4 py-3 text-sm shadow-sm"
+                    className="flex items-center justify-between gap-4 border-t border-earth-400/10 px-5 py-3.5 text-sm"
                   >
                     <dt className="text-ink-500">{spec.label}</dt>
-                    <dd className="text-right font-semibold text-ink-800">
-                      {spec.value}
-                    </dd>
+                    <dd className="text-right font-semibold text-ink-900">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <WhatsAppPriceButton productTitle={product.title} />
+                <Button asChild variant="secondary">
+                  <a href={SITE.phoneHref}>
+                    <Phone className="size-4" aria-hidden />
+                    Hemen Ara
+                  </a>
+                </Button>
+                <Button asChild variant="ghost">
+                  <Link href="#teklif-formu">Teklif Al</Link>
+                </Button>
+                {product.catalogPdf && (
+                  <Button asChild variant="ghost">
+                    <a href={product.catalogPdf}>PDF Katalog</a>
+                  </Button>
+                )}
+              </div>
             </div>
-          )}
-          <div className="mt-8 flex flex-wrap gap-3">
-            <WhatsAppPriceButton productTitle={product.title} />
-            <Button asChild variant="secondary">
-              <a href={SITE.phoneHref}>
-                <Phone className="size-4" aria-hidden />
-                Hemen Ara
-              </a>
-            </Button>
-            <Button asChild variant="ghost">
-              <Link href="#teklif-formu">Teklif Al</Link>
-            </Button>
-            {product.catalogPdf && (
-              <Button asChild variant="ghost">
-                <a href={product.catalogPdf}>PDF Katalog</a>
-              </Button>
-            )}
           </div>
-          <div className="mt-8 rounded-2xl border border-earth-400/15 bg-ivory-50 p-5 text-sm text-ink-600">
-            <p className="font-display text-base font-semibold text-ink-900">
-              Fiyat ve stok bilgisi
+        </div>
+      </section>
+
+      <section className="container-wide py-10 md:py-14">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-earth-400/10 bg-white p-5 shadow-sm">
+            <span className="grid size-10 place-items-center rounded-xl bg-forest-50 text-forest-800">
+              <Store className="size-5" aria-hidden />
+            </span>
+            <p className="mt-4 font-display text-lg font-semibold text-ink-900">
+              Fiyat ve stok
             </p>
-            <p className="mt-1">
-              Fiyatlar ve stok durumu değişkendir; güncel bilgi için telefon
-              veya WhatsApp üzerinden ulaşabilirsiniz.
+            <p className="mt-1 text-sm leading-relaxed text-ink-500">
+              Fiyat ve stok değişkendir; güncel bilgiyi telefon veya WhatsApp
+              üzerinden aynı gün veriyoruz.
             </p>
-            <ul className="mt-4 space-y-2">
-              <li className="flex gap-2">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-forest-700" aria-hidden />
-                {SITE.address}
-              </li>
-              <li className="flex gap-2">
-                <Clock className="mt-0.5 size-4 shrink-0 text-forest-700" aria-hidden />
-                {SITE.hours}
-              </li>
-              <li>
-                <a
-                  href={MAPS_DIRECTIONS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-forest-800 hover:underline"
-                >
-                  <Navigation className="size-4" aria-hidden />
-                  Yol tarifi al
-                </a>
-              </li>
-            </ul>
+          </div>
+          <div className="rounded-2xl border border-earth-400/10 bg-white p-5 shadow-sm">
+            <span className="grid size-10 place-items-center rounded-xl bg-forest-50 text-forest-800">
+              <MapPin className="size-5" aria-hidden />
+            </span>
+            <p className="mt-4 font-display text-lg font-semibold text-ink-900">
+              Mağaza
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-500">{SITE.address}</p>
+            <a
+              href={MAPS_DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-800 hover:underline"
+            >
+              <Navigation className="size-4" aria-hidden />
+              Yol tarifi al
+            </a>
+          </div>
+          <div className="rounded-2xl border border-earth-400/10 bg-white p-5 shadow-sm">
+            <span className="grid size-10 place-items-center rounded-xl bg-forest-50 text-forest-800">
+              <Clock className="size-5" aria-hidden />
+            </span>
+            <p className="mt-4 font-display text-lg font-semibold text-ink-900">
+              Çalışma saatleri
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-500">{SITE.hours}</p>
           </div>
         </div>
       </section>
       {related.length > 0 && (
         <section className="container-wide pb-12 md:pb-16">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-2xl font-bold">Benzer ürünler</h2>
+            <div>
+              <p className="eyebrow">{categoryLabel}</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">Benzer ürünler</h2>
+            </div>
             <Link
               href={categoryPath}
               className="text-sm font-semibold text-forest-800 hover:underline"
@@ -309,7 +354,7 @@ async function ProductDetail({ slug }: { slug: string }) {
       )}
       {relatedPosts.length > 0 && (
         <section className="container-wide pb-12 md:pb-16">
-          <h2 className="mb-4 font-display text-2xl font-bold">İlgili rehberler</h2>
+          <h2 className="mb-4 font-display text-2xl font-semibold">İlgili rehberler</h2>
           <ul className="grid gap-4 md:grid-cols-2">
             {relatedPosts.map((post) => (
               <li key={post.slug}>
@@ -328,7 +373,7 @@ async function ProductDetail({ slug }: { slug: string }) {
         </section>
       )}
       <section id="teklif-formu" className="container-wide scroll-mt-28 pb-16">
-        <h2 className="mb-6 font-display text-2xl font-bold">Teklif Formu</h2>
+        <h2 className="mb-6 font-display text-2xl font-semibold">Teklif Formu</h2>
         <LazyQuoteForm defaultType="boya" />
       </section>
     </>

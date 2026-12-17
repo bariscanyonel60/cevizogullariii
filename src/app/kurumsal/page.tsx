@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Landmark } from "lucide-react";
 import { CdnImage } from "@/components/atoms/CdnImage";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { Reveal } from "@/components/molecules/Reveal";
@@ -25,6 +26,8 @@ export default async function CorporatePage() {
   return (
     <>
       <PageHero
+        eyebrow="Cevizoğulları"
+        icon={Landmark}
         title="Hakkımızda"
         description="Turhal’da reyonu olan bir yapı marketiz: boya, yalıtım, kereste ve inşaat malzemesi. Aynı çatı altında uygulama da yaparız."
         crumbs={[
@@ -50,7 +53,7 @@ export default async function CorporatePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
               Hakkımızda
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-ink-900 md:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-semibold text-ink-900 md:text-4xl">
               Turhal’dan Tokat şantiyesine malzeme
             </h2>
             <p className="mt-5 leading-relaxed text-ink-500">

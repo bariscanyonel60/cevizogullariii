@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BookOpen } from "lucide-react";
 import Link from "next/link";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { BlogCard } from "@/components/molecules/BlogCard";
@@ -28,6 +29,8 @@ export default async function BlogPage() {
   return (
     <>
       <PageHero
+        eyebrow="Rehber ve ipuçları"
+        icon={BookOpen}
         title="Blog"
         description="Sektörden içgörüler, rehberler ve trend analizleri."
         crumbs={[

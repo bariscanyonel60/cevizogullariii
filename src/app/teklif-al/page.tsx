@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { CheckCircle2, MessageCircle, Phone, FileText } from "lucide-react";
 import { PageHero } from "@/components/organisms/shared/PageHero";
 import { QuoteForm } from "@/components/organisms/shared/QuoteForm";
 import { Button } from "@/components/atoms/Button";
@@ -51,6 +51,8 @@ export default async function QuotePage() {
         ]}
       />
       <PageHero
+        eyebrow="Aynı gün dönüş"
+        icon={FileText}
         title="Teklif Al"
         description="İhtiyacınızı yazın; e-posta veya WhatsApp üzerinden size özel dönüş yapalım."
         crumbs={[
@@ -61,7 +63,7 @@ export default async function QuotePage() {
       <section className="container-wide grid gap-10 py-12 md:py-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-6">
           <div className="rounded-3xl bg-forest-800 p-6 text-white md:p-8">
-            <h2 className="font-display text-2xl font-bold">Hızlı kanal</h2>
+            <h2 className="font-display text-2xl font-semibold">Hızlı kanal</h2>
             <p className="mt-3 text-sm text-white/70">
               Formu doldurun veya doğrudan arayın / WhatsApp yazın.
             </p>

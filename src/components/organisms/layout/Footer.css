@@ -1,0 +1,41 @@
+/* Footer: ceviz tonlu koyu zemin, ince mimari ızgara, altın çizgi ve büyük çizgisel yazı. */
+
+.site-footer {
+  background: #15110d;
+}
+
+.site-footer__body {
+  background:
+    radial-gradient(80% 60% at 85% 0%, rgb(199 163 74 / 0.09), transparent 60%),
+    radial-gradient(70% 70% at 0% 100%, rgb(41 91 45 / 0.22), transparent 65%),
+    linear-gradient(180deg, #1a1510 0%, #15110d 100%);
+  border-top: 1px solid rgb(212 181 106 / 0.35);
+}
+
+/* Paftadaki gibi ızgara: 72px ana, 24px ara çizgiler; kenarlara doğru söner. */
+.site-footer__grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.018) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px, 24px 24px, 24px 24px;
+  mask-image: linear-gradient(180deg, black 0%, rgb(0 0 0 / 0.6) 55%, transparent 100%);
+}
+
+.site-footer__wordmark {
+  position: relative;
+  margin: 0;
+  padding: 0 1rem;
+  font-family: var(--font-heading-face), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(3.2rem, 13.5vw, 13.5rem);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: rgb(212 181 106 / 0.06);
+  -webkit-text-stroke: 1px rgb(212 181 106 / 0.3);
+  user-select: none;
+  translate: 0 0.08em;
+}

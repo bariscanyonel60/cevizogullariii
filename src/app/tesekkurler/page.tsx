@@ -28,7 +28,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
       <span className="grid size-20 place-items-center rounded-full bg-forest-50 text-forest-800">
         <CheckCircle2 className="size-10" aria-hidden />
       </span>
-      <h1 className="mt-6 font-display text-3xl font-bold text-ink-900 md:text-5xl">
+      <h1 className="mt-6 font-display text-3xl font-semibold text-ink-900 md:text-5xl">
         Teşekkürler, {isQuote ? "teklif talebiniz" : "mesajınız"} bize ulaştı
       </h1>
       <p className="mt-4 max-w-xl text-ink-500">

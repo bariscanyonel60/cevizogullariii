@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { Button } from "@/components/atoms/Button";
+import { CategoryRail } from "@/components/molecules/CategoryRail";
 import { ProductCard } from "@/components/molecules/ProductCard";
 import { Reveal } from "@/components/molecules/Reveal";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import type { Product } from "@/types";
 
-export function FeaturedProducts({ products = [] }: { products?: Product[] }) {
+export function FeaturedProducts({
+  products = [],
+  allProducts = [],
+}: {
+  products?: Product[];
+  /** Kategori şeridindeki sayılar için tüm katalog. */
+  allProducts?: Product[];
+}) {
   const items = products.slice(0, 6);
   if (items.length === 0) return null;
 
@@ -26,6 +34,9 @@ export function FeaturedProducts({ products = [] }: { products?: Product[] }) {
               </Button>
             }
           />
+        </Reveal>
+        <Reveal>
+          <CategoryRail products={allProducts.length ? allProducts : items} className="mb-10" />
         </Reveal>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((product, index) => (

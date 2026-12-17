@@ -54,7 +54,7 @@ export function TestimonialsSection({
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div
-                    className="grid size-12 place-items-center rounded-full bg-forest-800 font-display text-sm font-bold text-gold-300"
+                    className="grid size-12 place-items-center rounded-full bg-forest-800 font-display text-sm font-semibold text-gold-300"
                     aria-hidden
                   >
                     {initials(item.name)}

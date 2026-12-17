@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BadgeCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/atoms/Button";
@@ -76,6 +77,8 @@ export default async function BrandPage({ params }: Props) {
         ]}
       />
       <PageHero
+        eyebrow="Marka"
+        icon={BadgeCheck}
         title={`${brand.name} Ürünleri`}
         description={brand.blurb || undefined}
         crumbs={[
@@ -99,7 +102,7 @@ export default async function BrandPage({ params }: Props) {
             ))}
           </ul>
         )}
-        <h2 className="mb-6 font-display text-2xl font-bold text-ink-900">
+        <h2 className="mb-6 font-display text-2xl font-semibold text-ink-900">
           Mağazamızdaki {brand.name} ürünleri
         </h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

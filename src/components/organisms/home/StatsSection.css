@@ -61,7 +61,7 @@
 .home-stats-index {
   margin-bottom: 0.7rem;
   color: #d4b56a;
-  font-family: var(--font-cinzel), ui-serif, Georgia, serif;
+  font-family: var(--font-heading-face), ui-serif, Georgia, serif;
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.28em;
@@ -69,7 +69,7 @@
 
 .home-stats-value {
   color: #fff;
-  font-family: var(--font-cinzel), ui-serif, Georgia, serif;
+  font-family: var(--font-heading-face), ui-serif, Georgia, serif;
   font-size: 2rem;
   font-weight: 700;
   line-height: 1;

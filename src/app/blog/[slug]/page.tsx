@@ -155,7 +155,7 @@ export default async function BlogDetailPage({ params }: Props) {
                   <h2
                     key={index}
                     id={text.toLowerCase().replace(/\s+/g, "-")}
-                    className="pt-4 font-display text-2xl font-bold text-ink-900"
+                    className="pt-4 font-display text-2xl font-semibold text-ink-900"
                   >
                     {text}
                   </h2>
@@ -237,7 +237,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="container-wide pb-16">
-          <h2 className="mb-8 font-display text-3xl font-bold">İlgili Yazılar</h2>
+          <h2 className="mb-8 font-display text-3xl font-semibold">İlgili Yazılar</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {related.map((item) => (
               <BlogCard key={item.id} post={item} />

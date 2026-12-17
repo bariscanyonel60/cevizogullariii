@@ -7,13 +7,21 @@ type Crumb = { label: string; href?: string };
 export function Breadcrumbs({
   items,
   className,
+  inverted = false,
 }: {
   items: Crumb[];
   className?: string;
+  /** Koyu/görselli başlık alanında açık renk kullanır. */
+  inverted?: boolean;
 }) {
   return (
     <nav aria-label="Breadcrumb" className={cn("mb-6", className)}>
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-ink-400">
+      <ol
+        className={cn(
+          "flex flex-wrap items-center gap-1 text-sm",
+          inverted ? "text-white/60" : "text-ink-400",
+        )}
+      >
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
@@ -22,13 +30,19 @@ export function Breadcrumbs({
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="transition hover:text-forest-700"
+                  className={cn(
+                    "transition",
+                    inverted ? "hover:text-gold-300" : "hover:text-forest-700",
+                  )}
                 >
                   {item.label}
                 </Link>
               ) : (
                 <span
-                  className={cn(isLast && "font-medium text-ink-700")}
+                  className={cn(
+                    isLast && "font-medium",
+                    isLast && (inverted ? "text-white" : "text-ink-700"),
+                  )}
                   aria-current={isLast ? "page" : undefined}
                 >
                   {item.label}

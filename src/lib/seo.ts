@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { HOME_HERO_VIDEO } from "@/data/home-hero";
 import { PRODUCT_CATEGORY_LABELS } from "@/data/products";
 import { SERVICE_AREA_CITIES, SITE } from "@/lib/constants";
 import { absoluteMediaUrl } from "@/lib/media";
@@ -298,21 +297,6 @@ export function serviceJsonLd() {
     areaServed: SERVICE_AREA_SCHEMA,
     description: HOME_SEO.description,
     url: SITE.url,
-  };
-}
-
-export function videoObjectJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "@id": `${SITE.url}/#hero-video`,
-    name: "Cevizoğulları Yapı Market — Turhal saha görüntüsü",
-    description: HOME_SEO.description,
-    thumbnailUrl: HOME_HERO_VIDEO.poster,
-    contentUrl: HOME_HERO_VIDEO.src,
-    uploadDate: "2026-09-05",
-    publisher: { "@id": `${SITE.url}/#organization` },
-    inLanguage: "tr-TR",
   };
 }
 

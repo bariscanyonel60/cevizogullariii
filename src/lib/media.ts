@@ -7,6 +7,13 @@ const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "ymm7xvz0";
 const USE_CDN = process.env.NEXT_PUBLIC_USE_CLOUDINARY === "true";
 const FOLDER = "cevizogullari";
 
+/**
+ * Henüz Cloudinary'ye yüklenmemiş klasörler: yerelden servis edilir
+ * (next/image yine AVIF/WebP üretir). `npm run media:backup` sonrası
+ * buradan çıkarılabilir.
+ */
+const LOCAL_ONLY_PREFIXES = ["/hero/", "/products/katalog/"];
+
 /** Lighthouse / DPR dengesi — üst sınır (görüntülenen CSS px * 2 civarı). */
 const MAX_DELIVERY_WIDTH = 1200;
 
@@ -62,6 +69,9 @@ export function mediaUrl(localPath: string): string {
     return localPath;
   }
   if (!USE_CDN) return localPath;
+  if (LOCAL_ONLY_PREFIXES.some((prefix) => localPath.startsWith(prefix))) {
+    return localPath;
+  }
 
   const publicId = toCloudinaryPublicId(localPath);
   return `https://res.cloudinary.com/${CLOUD}/image/upload/f_auto,q_auto/${publicId}`;
